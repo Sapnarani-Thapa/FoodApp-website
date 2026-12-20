@@ -24,7 +24,20 @@ const Add = () => {
             <div className="add-category-price">
                 <div className="add-category flex-col">
                     <p>Product category</p>
-                    <select name="category" ></select>
+                    <select name="category" >
+                        <option value="Salad">Salad</option>
+                        <option value="Rolls">Rolls</option>
+                        <option value="Deserts">Deserts</option>
+                        <option value="Sandwitch">Sandwitch</option>
+                        <option value="Cake">Cake</option>
+                        <option value="Pure Veg">Pure Veg</option>
+                        <option value="Pasta">Pasta</option>
+                        <option value="Noodles">Noodles</option>
+                    </select> 
+                </div>
+                <div className="add-price flex-col">
+                    <p>Product price</p>
+                    <button type='submit' className='add-btn'>ADD</button>
                 </div>
             </div>
         </form>
