@@ -1,8 +1,11 @@
-import React from 'react'
+import React, { useState } from 'react'
 import './Add.css'
 import { assets } from '../../assets/assets'
 
 const Add = () => {
+
+    const [image,setImage] = useState(false);
+
   return (
     <div className='add'>
         <form className='flex-col'>
@@ -11,7 +14,7 @@ const Add = () => {
                 <label htmlFor="image">
                     <img src={assets.upload_area} alt="" />
                 </label>
-                <input type="file" id='image' hidden required />
+                <input onChange={(event)=>setImage(event.target.files[0])} type="file" id='image' hidden required />
             </div>
             <div className="add-product-name">
                 <p>Product name</p>
@@ -37,9 +40,10 @@ const Add = () => {
                 </div>
                 <div className="add-price flex-col">
                     <p>Product price</p>
-                    <button type='submit' className='add-btn'>ADD</button>
+                    <input type="Number" name="price" placeholder="$20" />
                 </div>
             </div>
+            <button type='submit' className='add-btn'>ADD</button>
         </form>
     </div>
   )
