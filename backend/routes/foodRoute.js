@@ -8,7 +8,7 @@ const foodRouter = express.Router();
 const Storage = multer.diskStorage({
     destination:"uploads",
     filename:(req,file,cb)=> {
-        return cb(`null,'$'{Date.now()}${file.Originalname}`)
+        return cb(null, `${Date.now()}${file.originalname}`)
     }
 })
 

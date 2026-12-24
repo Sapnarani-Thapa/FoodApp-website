@@ -7,16 +7,16 @@ import foodRouter from "./routes/foodRoute.js";
 const app = express();
 const port = 4000;
 
+//middleware
+app.use(express.json());
+app.use(cors());
+
 //db connection
 await connectDB();
 
 //api end points
 app.use("/api/food",foodRouter)
 app.use("/images",express.static('uploads'))
-
-//middleware
-app.use(express.json());
-app.use(cors());
 
 //routes
 app.get("/",(req,res)=>{

@@ -1,9 +1,11 @@
 import React, { useState } from 'react'
 import './Add.css'
 import { assets } from '../../assets/assets'
+import axios from "axios"
 
 const Add = () => {
 
+    const url = "http://localhost:4000";
     const [image,setImage] = useState(false);
     const [data,setData] = useState({
         name:"",
@@ -20,6 +22,25 @@ const Add = () => {
 
     const onSubmitHandler = async (event)=> {
         event.preventDefault();
+        const formData = new FormData();
+        formData.append("name",data.name)
+        formData.append("description",data.description)
+        formData.append("price",Number(data.price))
+        formData.append("category",data.category)
+        formData.append("image",image)
+        const response = await axios.post(`${url}/api/food/add`,formData);
+        if(response.data.success){
+            setData({
+            name:"",
+            description:"",
+            price:"",
+            category:"Salad"
+            })
+            setImage(false)
+        }
+        else{
+
+        }
     }
 
   return (
@@ -34,7 +55,7 @@ const Add = () => {
             </div>
             <div className="add-product-name">
                 <p>Product name</p>
-                <input onChange={onChangeHandler} value={data.name} type="text" name='name' placeholder='Type here' />
+                <input onChange={onChangeHandler} value={data.name} type="text" name='name' placeholder='Type here' required />
             </div>
             <div className="add-product-description flex-col">
                 <p>Product description</p>
@@ -43,7 +64,7 @@ const Add = () => {
             <div className="add-category-price">
                 <div className="add-category flex-col">
                     <p>Product category</p>
-                    <select onChange={onChangeHandler} name="category" >
+                    <select onChange={onChangeHandler} name="category" value={data.category} >
                         <option value="Salad">Salad</option>
                         <option value="Rolls">Rolls</option>
                         <option value="Deserts">Deserts</option>
